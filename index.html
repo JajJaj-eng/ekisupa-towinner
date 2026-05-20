@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Advanced Color Decoration</title>
+
+<link rel="icon" href="data:,">
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#05070b;
+    color:white;
+    font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+    padding:20px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:1fr 420px;
+    gap:20px;
+}
+
+.card{
+    background:#070b11;
+    border:1px solid rgba(120,120,255,.15);
+    border-radius:24px;
+    padding:24px;
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,.02),
+        0 0 40px rgba(0,0,0,.4),
+        inset 0 0 40px rgba(80,80,255,.03);
+}
+
+.title{
+    font-size:58px;
+    font-weight:900;
+    line-height:1;
+    background:linear-gradient(90deg,#1ec8ff,#9c5cff,#ff4fa3);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+    opacity:.7;
+    margin-top:10px;
+    font-size:20px;
+}
+
+.section-title{
+    margin-bottom:18px;
+    font-size:26px;
+    font-weight:700;
+    color:#f0f0f0;
+}
+
+.input{
+    width:100%;
+    background:#05070b;
+    border:2px solid #d14cff;
+    border-radius:18px;
+    padding:22px;
+    color:white;
+    font-size:28px;
+    outline:none;
+    box-shadow:0 0 20px rgba(209,76,255,.25);
+}
+
+.preview-box{
+    background:#02050a;
+    border-radius:22px;
+    min-height:250px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+    overflow:hidden;
+    position:relative;
+}
+
+.preview{
+    font-size:110px;
+    font-weight:900;
+    letter-spacing:2px;
+    text-align:center;
+    word-break:break-word;
+    filter:
+        drop-shadow(0 0 12px rgba(255,255,255,.15))
+        drop-shadow(0 0 30px rgba(255,0,255,.35));
+}
+
+.row{
+    display:flex;
+    gap:14px;
+    margin-top:14px;
+}
+
+.btn{
+    flex:1;
+    background:#11151d;
+    border:1px solid rgba(255,255,255,.08);
+    color:white;
+    border-radius:16px;
+    padding:18px;
+    font-size:22px;
+    cursor:pointer;
+    transition:.15s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    border-color:#b24dff;
+    box-shadow:0 0 20px rgba(178,77,255,.25);
+}
+
+.active{
+    border:2px solid #c44dff;
+    box-shadow:0 0 25px rgba(196,77,255,.45);
+}
+
+.theme-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.theme{
+    background:#0d121a;
+    border-radius:18px;
+    padding:20px;
+    border:1px solid rgba(255,255,255,.08);
+    cursor:pointer;
+    transition:.15s;
+}
+
+.theme:hover{
+    transform:translateY(-2px);
+}
+
+.dots{
+    display:flex;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.dot{
+    width:28px;
+    height:28px;
+    border-radius:50%;
+}
+
+.theme-name{
+    font-size:24px;
+}
+
+.slider-wrap{
+    margin-top:26px;
+}
+
+.slider-label{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.slider{
+    width:100%;
+    appearance:none;
+    height:10px;
+    border-radius:999px;
+    background:#1c2230;
+}
+
+.slider::-webkit-slider-thumb{
+    appearance:none;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:white;
+    border:4px solid #c44dff;
+    box-shadow:0 0 15px rgba(196,77,255,.7);
+}
+
+.color-box{
+    height:90px;
+    border-radius:18px;
+    margin-top:20px;
+    box-shadow:0 0 35px rgba(255,255,255,.1);
+}
+
+.action-btn{
+    width:100%;
+    padding:24px;
+    border:none;
+    border-radius:18px;
+    font-size:26px;
+    font-weight:700;
+    cursor:pointer;
+    color:white;
+}
+
+.line-btn{
+    background:#00c73c;
+}
+
+.share-btn{
+    background:#1560ff;
+    margin-top:14px;
+}
+
+.copy-btn{
+    background:#121722;
+    margin-top:14px;
+}
+
+@media(max-width:1100px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .preview{
+        font-size:70px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div>
+
+<div class="card">
+
+<div class="title">
+Advanced Color Decoration
+</div>
+
+<div class="subtitle">
+LIFF Color Decoration Tool
+</div>
+
+</div>
+
+<div class="card" style="margin-top:20px;">
+
+<div class="section-title">
+✎ 文字を入力
+</div>
+
+<input
+    id="textInput"
+    class="input"
+    value="文字太字"
+/>
+
+</div>
+
+<div class="card" style="margin-top:20px;">
+
+<div class="section-title">
+👁 プレビュー
+</div>
+
+<div class="preview-box">
+
+<div class="preview" id="preview">
+文字太字
+</div>
+
+</div>
+
+<div class="row">
+
+<button class="btn active" id="boldBtn" onclick="toggleBold()">
+Bold
+</button>
+
+<button class="btn" id="reverseBtn" onclick="toggleReverse()">
+Reverse
+</button>
+
+</div>
+
+<div class="row">
+
+<button class="btn active" onclick="setMode('normal')">
+Normal
+</button>
+
+<button class="btn" onclick="setMode('bold')">
+Unicode Bold
+</button>
+
+<button class="btn" onclick="setMode('circle')">
+Circle
+</button>
+
+</div>
+
+</div>
+
+<div class="card" style="margin-top:20px;">
+
+<div class="section-title">
+🎨 色の調整
+</div>
+
+<div class="color-box" id="colorBox"></div>
+
+<div style="margin-top:14px;font-size:24px;" id="hexText">
+#5B7CF6
+</div>
+
+<div class="slider-wrap">
+
+<div class="slider-label">
+<span>R</span>
+<span id="rText">91</span>
+</div>
+
+<input type="range" min="0" max="255" value="91" id="r" class="slider">
+
+</div>
+
+<div class="slider-wrap">
+
+<div class="slider-label">
+<span>G</span>
+<span id="gText">124</span>
+</div>
+
+<input type="range" min="0" max="255" value="124" id="g" class="slider">
+
+</div>
+
+<div class="slider-wrap">
+
+<div class="slider-label">
+<span>B</span>
+<span id="bText">246</span>
+</div>
+
+<input type="range" min="0" max="255" value="246" id="b" class="slider">
+
+</div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="card">
+
+<div class="section-title">
+★ テーマ
+</div>
+
+<div class="theme-grid">
+
+<div class="theme" onclick="setTheme('cyber')">
+<div class="dots">
+<div class="dot" style="background:#28d7ff"></div>
+<div class="dot" style="background:#2c6fff"></div>
+<div class="dot" style="background:#ff4da1"></div>
+</div>
+<div class="theme-name">Cyber</div>
+</div>
+
+<div class="theme" onclick="setTheme('ocean')">
+<div class="dots">
+<div class="dot" style="background:#2374ff"></div>
+<div class="dot" style="background:#5ebcff"></div>
+<div class="dot" style="background:#d8f0ff"></div>
+</div>
+<div class="theme-name">Ocean</div>
+</div>
+
+<div class="theme" onclick="setTheme('fire')">
+<div class="dots">
+<div class="dot" style="background:#ff2d2d"></div>
+<div class="dot" style="background:#ff8800"></div>
+<div class="dot" style="background:#ffd22e"></div>
+</div>
+<div class="theme-name">Fire</div>
+</div>
+
+<div class="theme" onclick="setTheme('galaxy')">
+<div class="dots">
+<div class="dot" style="background:#8f3cff"></div>
+<div class="dot" style="background:#7030ff"></div>
+<div class="dot" style="background:#ff7dcf"></div>
+</div>
+<div class="theme-name">Galaxy</div>
+</div>
+
+<div class="theme" onclick="setTheme('forest')">
+<div class="dots">
+<div class="dot" style="background:#00d63a"></div>
+<div class="dot" style="background:#29ff6f"></div>
+<div class="dot" style="background:#a2ffad"></div>
+</div>
+<div class="theme-name">Forest</div>
+</div>
+
+<div class="theme" onclick="setTheme('sakura')">
+<div class="dots">
+<div class="dot" style="background:#ff97da"></div>
+<div class="dot" style="background:#ff74c9"></div>
+<div class="dot" style="background:#ffd1f3"></div>
+</div>
+<div class="theme-name">Sakura</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="card" style="margin-top:20px;">
+
+<div class="section-title">
+⚡ アクション
+</div>
+
+<button class="action-btn line-btn" onclick="sendToLine()">
+LINEに送信
+</button>
+
+<button class="action-btn share-btn" onclick="sharePicker()">
+Share Target Picker
+</button>
+
+<button class="action-btn copy-btn" onclick="copyText()">
+テキストをコピー
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const LIFF_ID = "2009897150-YHTCVLFv"
+
+let bold = true
+let reverse = false
+let mode = "normal"
+
+const preview = document.getElementById("preview")
+
+const r = document.getElementById("r")
+const g = document.getElementById("g")
+const b = document.getElementById("b")
+
+function getHex(){
+
+    return "#" +
+        Number(r.value).toString(16).padStart(2,"0") +
+        Number(g.value).toString(16).padStart(2,"0") +
+        Number(b.value).toString(16).padStart(2,"0")
+}
+
+function unicodeConvert(text){
+
+    if(mode==="circle"){
+
+        return text
+            .split("")
+            .map(v=>"◉"+v)
+            .join("")
+    }
+
+    return text
+}
+
+function update(){
+
+    let text = document.getElementById("textInput").value
+
+    if(reverse){
+
+        text = text
+            .split("")
+            .reverse()
+            .join("")
+    }
+
+    text = unicodeConvert(text)
+
+    const color = getHex()
+
+    preview.innerHTML = ""
+
+    for(let char of text){
+
+        const span = document.createElement("span")
+
+        span.innerText = char
+
+        span.style.color = color
+
+        span.style.fontWeight = bold
+            ? "900"
+            : "400"
+
+        preview.appendChild(span)
+    }
+
+    preview.style.textShadow = `
+        0 0 8px ${color},
+        0 0 22px ${color},
+        0 0 40px ${color}
+    `
+
+    document.getElementById("colorBox").style.background = color
+
+    document.getElementById("hexText").innerText =
+        color.toUpperCase()
+
+    document.getElementById("rText").innerText = r.value
+    document.getElementById("gText").innerText = g.value
+    document.getElementById("bText").innerText = b.value
+}
+
+function toggleBold(){
+
+    bold = !bold
+
+    document
+        .getElementById("boldBtn")
+        .classList.toggle("active")
+
+    update()
+}
+
+function toggleReverse(){
+
+    reverse = !reverse
+
+    document
+        .getElementById("reverseBtn")
+        .classList.toggle("active")
+
+    update()
+}
+
+function setMode(v){
+
+    mode = v
+
+    update()
+}
+
+function setTheme(name){
+
+    const themes = {
+
+        cyber:[40,215,255],
+
+        ocean:[40,120,255],
+
+        fire:[255,120,0],
+
+        galaxy:[140,60,255],
+
+        forest:[0,220,70],
+
+        sakura:[255,120,210]
+    }
+
+    r.value = themes[name][0]
+    g.value = themes[name][1]
+    b.value = themes[name][2]
+
+    update()
+}
+
+function buildText(){
+
+    return document
+        .getElementById("textInput")
+        .value
+}
+
+async function sendToLine(){
+
+    if(!liff.isInClient()){
+
+        alert("LINE内で開いてください")
+        return
+    }
+
+    await liff.sendMessages([
+        {
+            type:"text",
+            text:buildText()
+        }
+    ])
+
+    alert("送信しました")
+}
+
+async function sharePicker(){
+
+    if(!liff.isApiAvailable("shareTargetPicker")){
+
+        alert("ShareTargetPicker 非対応")
+        return
+    }
+
+    await liff.shareTargetPicker([
+        {
+            type:"text",
+            text:buildText()
+        }
+    ])
+}
+
+function copyText(){
+
+    navigator.clipboard.writeText(
+        buildText()
+    )
+
+    alert("コピーしました")
+}
+
+r.oninput = update
+g.oninput = update
+b.oninput = update
+
+document
+    .getElementById("textInput")
+    .oninput = update
+
+async function main(){
+
+    await liff.init({
+        liffId:LIFF_ID
+    })
+
+    update()
+}
+
+main()
+
+</script>
+
+</body>
+</html>
